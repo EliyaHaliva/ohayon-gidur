@@ -256,7 +256,16 @@
       startedFromMiddle = true;
       const isMobile = window.innerWidth <= 740;
       const isRtl = window.getComputedStyle(track).direction === "rtl";
-      track.scrollLeft = isMobile ? 0 : isRtl ? -maxScroll / 2 : maxScroll / 2;
+      if (isMobile) {
+        track.querySelector(".testimonial-card")?.scrollIntoView({
+          behavior: "auto",
+          block: "nearest",
+          inline: "center"
+        });
+        return;
+      }
+
+      track.scrollLeft = isRtl ? -maxScroll / 2 : maxScroll / 2;
     };
 
     window.requestAnimationFrame(startFromMiddle);
@@ -266,7 +275,11 @@
       () => {
         const isMobile = window.innerWidth <= 740;
         if (isMobile && !lastIsMobile) {
-          track.scrollLeft = 0;
+          track.querySelector(".testimonial-card")?.scrollIntoView({
+            behavior: "auto",
+            block: "nearest",
+            inline: "center"
+          });
         }
         lastIsMobile = isMobile;
       },

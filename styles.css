@@ -2370,7 +2370,8 @@ body.modal-open {
   }
 
   .testimonial-carousel {
-    padding-inline: 40px;
+    --testimonial-arrow-space: max(60px, calc((100% - 340px) / 2));
+    padding-inline: 0;
   }
 
   .testimonial-carousel::before,
@@ -2380,15 +2381,18 @@ body.modal-open {
 
   .testimonial-track {
     gap: 14px;
-    padding-inline: 0;
-    scroll-padding-inline: 0;
-    scroll-snap-type: x proximity;
+    padding-inline: var(--testimonial-arrow-space);
+    scroll-padding-inline: var(--testimonial-arrow-space);
+    scroll-snap-type: x mandatory;
   }
 
   .testimonial-card {
-    flex-basis: min(100%, 360px);
+    flex: 0 0 100%;
+    max-width: 340px;
+    min-width: 0;
     min-height: 238px;
     padding: 24px;
+    scroll-snap-align: center;
   }
 
   .testimonial-arrow {
@@ -2399,8 +2403,57 @@ body.modal-open {
   }
 
   .footer-bottom {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-block-start: 30px;
+    font-size: 0.84rem;
+  }
+
+  .site-footer {
+    padding-block: 46px 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .footer-grid > div:first-child,
+  .footer-grid > div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid > div:nth-child(n + 2) {
+    display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
-    flex-direction: column;
+    gap: 8px 12px;
+  }
+
+  .footer-grid > div:nth-child(n + 2) h2 {
+    flex: 0 0 100%;
+    margin-block-end: 2px;
+  }
+
+  .site-footer a,
+  .site-footer span,
+  .footer-legal-link {
+    display: inline-flex;
+    margin-block-start: 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .site-footer p {
+    margin-block-start: 14px;
+  }
+
+  .footer-legal-row {
+    justify-content: flex-start;
+    gap: 8px 14px;
+    margin-block-start: 14px;
   }
 
   .cookie-banner {
